@@ -54,7 +54,7 @@ export function TrackerPage({ spec, ctx, idPrefix, className }: { spec: PageSpec
     const gap = 8;
     const bw = (w - 2 * mm - gap * (cols - 1)) / cols;
     const bh = (h - 2 * mm - titleH - gap * (rows - 1)) / rows;
-    const k = Math.min(bw / 190, bh / 200);
+    const k = Math.min(bw / 170, bh / 185);
     const title = t.name?.trim() ? t.name : `Habit Tracker ${t.year}`;
     body = (
       <g>
