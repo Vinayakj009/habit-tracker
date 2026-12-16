@@ -76,6 +76,14 @@ interface Props {
   compact?: boolean; // used inside the yearly sheet
 }
 
+function getDayOnCalendar(location: number, monthSize: number, startCol: number) {
+  const wrapDates = monthSize + startCol - 35;
+  if(location < wrapDates){ // month has to wrap
+      return location + monthSize - wrapDates + 1;
+  }
+  return location - startCol + 1;
+}
+
 export function MonthBlock({ idPrefix, W, H, year, month, habitCount, habits, data, style, ctx, drawMonthBg, compact }: Props) {
   const c = style.colors;
   const f = style.fonts;
@@ -91,7 +99,7 @@ export function MonthBlock({ idPrefix, W, H, year, month, habitCount, habits, da
   const notesH = Math.max(12, (H * style.layout.notesHeight) / 100);
   const dim = daysInMonth(year, month);
   const startCol = firstColumn(year, month, ctx.weekStart);
-  const rows = Math.ceil((startCol + dim) / 7);
+  const rows = 5;
   const headerFor = (cols: number) => Math.max(titleFs * 2.2 + labelFs * 2, 8 + labelFs * 1.6 + Math.ceil(n / cols) * lineH);
   let habitCols = 1;
   if (n > 4) {
@@ -126,7 +134,7 @@ export function MonthBlock({ idPrefix, W, H, year, month, habitCount, habits, da
   const cells: React.ReactNode[] = [];
   const totalCells = rows * 7;
   for (let i = 0; i < totalCells; i++) {
-    const day = i - startCol + 1;
+    const day = getDayOnCalendar(i, dim, startCol);
     const col = i % 7;
     const row = Math.floor(i / 7);
     const x = col * (cellW + gap);
